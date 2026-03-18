@@ -8,3 +8,78 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface ErrorResponse {
+  error: string;
+}
+
+export interface StockQuote {
+  ticker: string;
+  name: string;
+  price: number;
+  change: number;
+  changePercent: number;
+  open?: number;
+  high?: number;
+  low?: number;
+  volume?: number;
+  marketCap?: number;
+  pe?: number | null;
+  eps?: number | null;
+  dividendYield?: number | null;
+  fiftyTwoWeekHigh?: number | null;
+  fiftyTwoWeekLow?: number | null;
+  sector?: string | null;
+  industry?: string | null;
+  website?: string | null;
+  description?: string | null;
+  currency: string;
+}
+
+export type NewsArticleSentiment =
+  (typeof NewsArticleSentiment)[keyof typeof NewsArticleSentiment];
+
+export const NewsArticleSentiment = {
+  positive: "positive",
+  negative: "negative",
+  neutral: "neutral",
+} as const;
+
+export interface NewsArticle {
+  id: string;
+  title: string;
+  summary: string;
+  source: string;
+  url: string;
+  publishedAt: string;
+  sentiment: NewsArticleSentiment;
+  isMajor: boolean;
+}
+
+export interface NewsResponse {
+  ticker: string;
+  articles: NewsArticle[];
+}
+
+export interface SearchResult {
+  ticker: string;
+  name: string;
+  exchange: string;
+  sector?: string | null;
+}
+
+export interface SearchResponse {
+  results: SearchResult[];
+}
+
+export type GetStockQuoteParams = {
+  ticker: string;
+};
+
+export type GetStockNewsParams = {
+  ticker: string;
+};
+
+export type SearchStocksParams = {
+  q: string;
+};

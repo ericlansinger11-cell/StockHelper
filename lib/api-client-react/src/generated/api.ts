@@ -13,7 +13,16 @@ import type {
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type {
+  ErrorResponse,
+  GetStockNewsParams,
+  GetStockQuoteParams,
+  HealthStatus,
+  NewsResponse,
+  SearchResponse,
+  SearchStocksParams,
+  StockQuote,
+} from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
 import type { ErrorType } from "../custom-fetch";
@@ -92,6 +101,288 @@ export function useHealthCheck<
   request?: SecondParameter<typeof customFetch>;
 }): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
   const queryOptions = getHealthCheckQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Get real-time stock quote
+ */
+export const getGetStockQuoteUrl = (params: GetStockQuoteParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/stocks/quote?${stringifiedParams}`
+    : `/api/stocks/quote`;
+};
+
+export const getStockQuote = async (
+  params: GetStockQuoteParams,
+  options?: RequestInit,
+): Promise<StockQuote> => {
+  return customFetch<StockQuote>(getGetStockQuoteUrl(params), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetStockQuoteQueryKey = (params?: GetStockQuoteParams) => {
+  return [`/api/stocks/quote`, ...(params ? [params] : [])] as const;
+};
+
+export const getGetStockQuoteQueryOptions = <
+  TData = Awaited<ReturnType<typeof getStockQuote>>,
+  TError = ErrorType<ErrorResponse>,
+>(
+  params: GetStockQuoteParams,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getStockQuote>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetStockQuoteQueryKey(params);
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getStockQuote>>> = ({
+    signal,
+  }) => getStockQuote(params, { signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getStockQuote>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetStockQuoteQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getStockQuote>>
+>;
+export type GetStockQuoteQueryError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Get real-time stock quote
+ */
+
+export function useGetStockQuote<
+  TData = Awaited<ReturnType<typeof getStockQuote>>,
+  TError = ErrorType<ErrorResponse>,
+>(
+  params: GetStockQuoteParams,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getStockQuote>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetStockQuoteQueryOptions(params, options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Get recent news for a ticker
+ */
+export const getGetStockNewsUrl = (params: GetStockNewsParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/stocks/news?${stringifiedParams}`
+    : `/api/stocks/news`;
+};
+
+export const getStockNews = async (
+  params: GetStockNewsParams,
+  options?: RequestInit,
+): Promise<NewsResponse> => {
+  return customFetch<NewsResponse>(getGetStockNewsUrl(params), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetStockNewsQueryKey = (params?: GetStockNewsParams) => {
+  return [`/api/stocks/news`, ...(params ? [params] : [])] as const;
+};
+
+export const getGetStockNewsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getStockNews>>,
+  TError = ErrorType<unknown>,
+>(
+  params: GetStockNewsParams,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getStockNews>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetStockNewsQueryKey(params);
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getStockNews>>> = ({
+    signal,
+  }) => getStockNews(params, { signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getStockNews>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetStockNewsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getStockNews>>
+>;
+export type GetStockNewsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get recent news for a ticker
+ */
+
+export function useGetStockNews<
+  TData = Awaited<ReturnType<typeof getStockNews>>,
+  TError = ErrorType<unknown>,
+>(
+  params: GetStockNewsParams,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getStockNews>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetStockNewsQueryOptions(params, options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Search for stock tickers
+ */
+export const getSearchStocksUrl = (params: SearchStocksParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/stocks/search?${stringifiedParams}`
+    : `/api/stocks/search`;
+};
+
+export const searchStocks = async (
+  params: SearchStocksParams,
+  options?: RequestInit,
+): Promise<SearchResponse> => {
+  return customFetch<SearchResponse>(getSearchStocksUrl(params), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getSearchStocksQueryKey = (params?: SearchStocksParams) => {
+  return [`/api/stocks/search`, ...(params ? [params] : [])] as const;
+};
+
+export const getSearchStocksQueryOptions = <
+  TData = Awaited<ReturnType<typeof searchStocks>>,
+  TError = ErrorType<unknown>,
+>(
+  params: SearchStocksParams,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof searchStocks>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getSearchStocksQueryKey(params);
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof searchStocks>>> = ({
+    signal,
+  }) => searchStocks(params, { signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof searchStocks>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type SearchStocksQueryResult = NonNullable<
+  Awaited<ReturnType<typeof searchStocks>>
+>;
+export type SearchStocksQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Search for stock tickers
+ */
+
+export function useSearchStocks<
+  TData = Awaited<ReturnType<typeof searchStocks>>,
+  TError = ErrorType<unknown>,
+>(
+  params: SearchStocksParams,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof searchStocks>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getSearchStocksQueryOptions(params, options);
 
   const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
     queryKey: QueryKey;

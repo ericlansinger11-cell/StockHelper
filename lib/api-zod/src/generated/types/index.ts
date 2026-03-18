@@ -6,4 +6,14 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./errorResponse";
+export * from "./getStockNewsParams";
+export * from "./getStockQuoteParams";
 export * from "./healthStatus";
+export * from "./newsArticle";
+export * from "./newsArticleSentiment";
+export * from "./newsResponse";
+export * from "./searchResponse";
+export * from "./searchResult";
+export * from "./searchStocksParams";
+export * from "./stockQuote";

@@ -1,5 +1,6 @@
 import { Feather } from "@expo/vector-icons";
-import { StyleSheet, Text, View, useColorScheme } from "react-native";
+import * as Haptics from "expo-haptics";
+import { Linking, Pressable, StyleSheet, Text, View, useColorScheme } from "react-native";
 import Colors from "@/constants/colors";
 import type { NewsItem } from "@/context/PortfolioContext";
 import { SentimentTag } from "@/components/ui/SentimentTag";
@@ -13,13 +14,26 @@ export function NewsCard({ item }: Props) {
   const isDark = colorScheme === "dark";
   const colors = Colors[isDark ? "dark" : "light"];
 
+  const handlePress = async () => {
+    if (item.url) {
+      Haptics.selectionAsync();
+      try {
+        await Linking.openURL(item.url);
+      } catch {
+        // ignore
+      }
+    }
+  };
+
   return (
-    <View
-      style={[
+    <Pressable
+      onPress={handlePress}
+      style={({ pressed }) => [
         styles.card,
         {
           backgroundColor: colors.card,
           borderColor: colors.cardBorder,
+          opacity: pressed ? 0.88 : 1,
         },
       ]}
     >
@@ -30,16 +44,21 @@ export function NewsCard({ item }: Props) {
         </View>
       )}
       <Text style={[styles.title, { color: colors.text }]}>{item.title}</Text>
-      <Text style={[styles.summary, { color: colors.textSecondary }]}>{item.summary}</Text>
+      {item.summary ? (
+        <Text style={[styles.summary, { color: colors.textSecondary }]}>{item.summary}</Text>
+      ) : null}
       <View style={styles.footer}>
         <SentimentTag sentiment={item.sentiment} size="sm" />
         <View style={styles.meta}>
           <Text style={[styles.source, { color: colors.textTertiary }]}>{item.source}</Text>
           <Text style={[styles.dot, { color: colors.textTertiary }]}>·</Text>
           <Text style={[styles.time, { color: colors.textTertiary }]}>{item.time}</Text>
+          {item.url ? (
+            <Feather name="external-link" size={10} color={colors.textTertiary} />
+          ) : null}
         </View>
       </View>
-    </View>
+    </Pressable>
   );
 }
 

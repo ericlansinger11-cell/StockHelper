@@ -14,3 +14,74 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary Get real-time stock quote
+ */
+export const GetStockQuoteQueryParams = zod.object({
+  ticker: zod.coerce.string(),
+});
+
+export const GetStockQuoteResponse = zod.object({
+  ticker: zod.string(),
+  name: zod.string(),
+  price: zod.number(),
+  change: zod.number(),
+  changePercent: zod.number(),
+  open: zod.number().optional(),
+  high: zod.number().optional(),
+  low: zod.number().optional(),
+  volume: zod.number().optional(),
+  marketCap: zod.number().optional(),
+  pe: zod.number().nullish(),
+  eps: zod.number().nullish(),
+  dividendYield: zod.number().nullish(),
+  fiftyTwoWeekHigh: zod.number().nullish(),
+  fiftyTwoWeekLow: zod.number().nullish(),
+  sector: zod.string().nullish(),
+  industry: zod.string().nullish(),
+  website: zod.string().nullish(),
+  description: zod.string().nullish(),
+  currency: zod.string(),
+});
+
+/**
+ * @summary Get recent news for a ticker
+ */
+export const GetStockNewsQueryParams = zod.object({
+  ticker: zod.coerce.string(),
+});
+
+export const GetStockNewsResponse = zod.object({
+  ticker: zod.string(),
+  articles: zod.array(
+    zod.object({
+      id: zod.string(),
+      title: zod.string(),
+      summary: zod.string(),
+      source: zod.string(),
+      url: zod.string(),
+      publishedAt: zod.string(),
+      sentiment: zod.enum(["positive", "negative", "neutral"]),
+      isMajor: zod.boolean(),
+    }),
+  ),
+});
+
+/**
+ * @summary Search for stock tickers
+ */
+export const SearchStocksQueryParams = zod.object({
+  q: zod.coerce.string(),
+});
+
+export const SearchStocksResponse = zod.object({
+  results: zod.array(
+    zod.object({
+      ticker: zod.string(),
+      name: zod.string(),
+      exchange: zod.string(),
+      sector: zod.string().nullish(),
+    }),
+  ),
+});
