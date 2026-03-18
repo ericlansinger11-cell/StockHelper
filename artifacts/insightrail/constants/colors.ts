@@ -1,0 +1,58 @@
+const accent = "#00C896";
+const accentDark = "#00A87E";
+const buy = "#00C896";
+const sell = "#FF4757";
+const hold = "#FFB830";
+
+export default {
+  light: {
+    text: "#0D1117",
+    textSecondary: "#6B7280",
+    textTertiary: "#9CA3AF",
+    background: "#F8FAFC",
+    backgroundSecondary: "#FFFFFF",
+    backgroundTertiary: "#F1F5F9",
+    border: "#E2E8F0",
+    borderLight: "#F1F5F9",
+    tint: accent,
+    tintDark: accentDark,
+    tabIconDefault: "#9CA3AF",
+    tabIconSelected: accent,
+    card: "#FFFFFF",
+    cardBorder: "#E8EDF2",
+    buy,
+    sell,
+    hold,
+    positive: "#00C896",
+    negative: "#FF4757",
+    neutral: "#6B7280",
+    sentimentPositive: "#DCFDF5",
+    sentimentNegative: "#FFF0F1",
+    sentimentNeutral: "#F3F4F6",
+  },
+  dark: {
+    text: "#F1F5F9",
+    textSecondary: "#94A3B8",
+    textTertiary: "#64748B",
+    background: "#0A0E1A",
+    backgroundSecondary: "#111827",
+    backgroundTertiary: "#1E2435",
+    border: "#1E2D3D",
+    borderLight: "#1A2332",
+    tint: accent,
+    tintDark: accentDark,
+    tabIconDefault: "#64748B",
+    tabIconSelected: accent,
+    card: "#111827",
+    cardBorder: "#1E2D3D",
+    buy,
+    sell,
+    hold,
+    positive: "#00C896",
+    negative: "#FF4757",
+    neutral: "#94A3B8",
+    sentimentPositive: "#0A2620",
+    sentimentNegative: "#2A0E12",
+    sentimentNeutral: "#1E2435",
+  },
+};
