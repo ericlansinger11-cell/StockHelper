@@ -1,9 +1,4 @@
-import { Platform } from "react-native";
-
 const getBaseUrl = (): string => {
-  if (Platform.OS === "web") {
-    return "/api";
-  }
   const domain = process.env.EXPO_PUBLIC_DOMAIN;
   if (domain) {
     return `https://${domain}/api`;
