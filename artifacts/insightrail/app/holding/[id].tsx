@@ -225,7 +225,7 @@ export default function HoldingDetailScreen() {
         {holding.description ? (
           <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.cardBorder }]}>
             <Text style={[styles.cardTitle, { color: colors.text }]}>About</Text>
-            <Text style={[styles.description, { color: colors.textSecondary }]} numberOfLines={5}>
+            <Text style={[styles.description, { color: colors.textSecondary }]}>
               {holding.description}
             </Text>
           </View>

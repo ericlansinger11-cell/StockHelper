@@ -336,7 +336,7 @@ export default function AddHoldingScreen() {
                     )}
                   </View>
                   {liveQuote.description && (
-                    <Text style={[styles.quoteDesc, { color: colors.textSecondary }]} numberOfLines={3}>
+                    <Text style={[styles.quoteDesc, { color: colors.textSecondary }]}>
                       {liveQuote.description}
                     </Text>
                   )}
